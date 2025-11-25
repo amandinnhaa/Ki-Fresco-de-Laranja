@@ -1,0 +1,219 @@
+body {
+    background-color: #0d0d0d;
+    color: #ffa64d;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+  }
+  
+  .contato {
+    text-align: center;
+    padding: 50px;
+  }
+  
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: auto;
+  }
+  
+  input, textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ffa64d;
+    background: #1a1a1a;
+    color: #fff;
+  }
+  
+  button {
+    background-color: #ff7f24;
+    color: #000;
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #ffa64d;
+    box-shadow: 0 0 10px rgba(255,165,0,0.5);
+  }
+  
+  footer {
+    background-color: #111;
+    color: #ffa733;
+    text-align: center;
+    padding: 10px;
+  }
+  /* style-contato.css - estilo para a página de contato (Ki-Fresco) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  background-color: #0d0d0d;
+  color: #ffa64d;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+.contato {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+input,
+textarea {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ffa64d;
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+/* foco visível e acessível */
+input:focus, textarea:focus {
+  outline: none;
+  box-shadow: 0 0 10px rgba(255,165,0,0.18), 0 0 2px rgba(255,165,0,0.25) inset;
+  border-color: #ffb347;
+}
+
+/* botão do formulário (específico para evitar conflito global) */
+form button[type="submit"] {
+  background-color: #ff7f24;
+  color: #000;
+  border: none;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(255,165,0,0.18);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+form button[type="submit"]:hover {
+  background-color: #ffa64d;
+  box-shadow: 0 6px 18px rgba(255,165,0,0.28);
+  transform: translateY(-2px);
+}
+
+/* RODAPÉ */
+footer {
+  background-color: #111;
+  color: #ffa733;
+  text-align: center;
+  padding: 10px;
+}
+
+/* ===== Mensagem animada (compatível com script que usa style.display) ===== */
+/* Mantemos display:none por padrão, pois o script usa msg.style.display = 'block' */
+.mensagem-animada {
+  display: none;               /* o script ativa com style.display = 'block' */
+  color: #ffae42;
+  font-weight: 700;
+  margin-top: 15px;
+  text-shadow: 0 0 10px rgba(255, 140, 0, 0.75);
+  font-size: 1.05rem;
+  line-height: 1.2;
+  /* prepara as transformações para a entrada/saída */
+  transform-origin: center;
+}
+
+/* entrada divertida: pular + brilho */
+.mensagem-animada.entrando {
+  animation: pular 0.6s cubic-bezier(.2,.9,.3,1) forwards, brilho 1.4s infinite alternate;
+}
+
+/* saída divertida (girar e sumir) */
+.mensagem-sumir {
+  animation: girar-sumir 0.7s forwards ease-in;
+}
+
+/* keyframes */
+@keyframes pular {
+  0%   { transform: translateY(8px) scale(0.6) rotate(-8deg); opacity: 0; }
+  60%  { transform: translateY(-6px) scale(1.12) rotate(8deg); opacity: 1; }
+  100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes brilho {
+  from { text-shadow: 0 0 8px rgba(255,165,0,0.25); }
+  to   { text-shadow: 0 0 20px rgba(255,200,0,0.9); }
+}
+
+@keyframes girar-sumir {
+  to {
+    transform: rotate(360deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* tooltip/ícone opcional dentro da mensagem (se quiser usar) */
+.mensagem-animada .emoji {
+  display: inline-block;
+  margin-right: 8px;
+  transform-origin: center;
+}
+
+/* RESPOSTA RESPONSIVA */
+@media (max-width: 480px) {
+  .contato {
+    padding: 30px 12px;
+  }
+  form {
+    max-width: 340px;
+  }
+  .mensagem-animada {
+    font-size: 1rem;
+  }
+}
+.btn-voltar {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background-color: #ffa64d;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(255, 166, 77, 0.4);
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-voltar:hover {
+  transform: scale(1.08);
+  background-color: #ffb866;
+  box-shadow: 0 0 18px rgba(255, 166, 77, 0.8);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.btn-voltar {
+  animation: aparecer 0.6s ease forwards;
+}

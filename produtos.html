@@ -1,0 +1,63 @@
+<div class="produtos">
+  <h2>NOSSOS PRODUTOS</h2>
+</div>
+
+<!-- Botão de voltar estilizado -->
+<a href="index.html" class="btn-voltar" title="Voltar para o início">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+  </svg>
+</a>
+
+<div class="produtos-container">
+
+  <!-- PRODUTO 1 -->
+  <div class="produto-card" data-nome="Ki-Fresco sabor laranja - 1L" data-preco="28.00">
+    <img src="img/1l.png" alt="Ki-Fresco sabor laranja">
+    <h3>Ki-Fresco (caixa com 6 uni) - 1L</h3>
+    <p class="preco">R$ 28,00</p>
+    <div class="botoes-produto">
+      <button class="add-carrinho">Adicionar Caixa</button>
+    </div>
+  </div>
+
+  <!-- PRODUTO 2 -->
+  <div class="produto-card" data-nome="Ki-Fresco sabor laranja - 400ml" data-preco="22.32">
+    <img src="img/400ml.png" alt="Ki-Fresco sabor laranja">
+    <h3>Ki-Fresco (caixa com 12 uni) - 400 ML</h3>
+    <p class="preco">R$ 22,32</p>
+    <div class="botoes-produto">
+      <button class="add-carrinho">Adicionar Caixa</button>
+    </div>
+  </div>
+
+  <!-- PRODUTO 3 -->
+  <div class="produto-card" data-nome="Ki-Fresco sabor laranja - 200ml" data-preco="11.16">
+    <img src="img/200ml.png" alt="Ki-Fresco sabor laranja">
+    <h3>Ki-Fresco (caixa com 12 uni) - 200 ML</h3>
+    <p class="preco">R$ 11,16</p>
+    <div class="botoes-produto">
+      <button class="add-carrinho">Adicionar Caixa</button>
+    </div>
+  </div>
+
+</div> <!-- FECHAMENTO CORRETO DO CONTAINER -->
+
+<!-- Modal de quantidade -->
+<div id="modal-quantidade" class="modal">
+  <div class="modal-content">
+    <span class="fechar">&times;</span>
+
+    <h3 id="produto-selecionado">Produto</h3>
+
+    <label for="quantidade">Quantidade de CAIXAS:</label>
+    <input type="number" id="quantidade" value="1" min="1">
+
+    <button id="confirmar-adicao">Adicionar ao Carrinho</button>
+  </div>
+</div>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="style-produtos.css">
+<script src="script-produtos.js"></script>

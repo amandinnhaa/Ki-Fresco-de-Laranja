@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ki-Fresco | Suco Natural</title>
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="img/logo ki-fresco.png" alt="Ki-Fresco" class="logo-img">
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="contato.html">Contato</a></li>
+        <li><a href="carrinho.html">Carrinho</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+
+    <section class="hero">
+      <img src="img/larnja index.png" alt="Suco Ki-Fresco" class="hero-img">
+
+      <div class="hero-text">
+        <h2>Refresque seu dia com o sabor da natureza</h2>
+        <p>O verdadeiro gosto de suco natural, direto pra sua mesa.</p>
+        <button class="btn-comprar">Comprar agora</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 Ki-Fresco. Todos os direitos reservados.</p>
+
+      <div class="social-icons">
+        <a href="https://wa.me/seunumero" target="_blank" title="WhatsApp">
+          <img src="img/logo whats.png" alt="WhatsApp">
+        </a>
+
+        <a href="https://www.instagram.com/ki_fresco" target="_blank" title="Instagram">
+          <img src="img/logo insta.png" alt="Instagram">
+        </a>
+
+        <a href="mailto:contato@kifresco.com" title="E-mail">
+          <img src="img/logo email.png" alt="E-mail">
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const links = document.querySelectorAll(".nav-links a");
+
+      links.forEach(function(link) {
+        link.addEventListener("click", function(event) {
+          const currentPage = window.location.pathname.split("/").pop();
+          const targetPage = this.getAttribute("href");
+
+          if (currentPage === targetPage) {
+            event.preventDefault();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(() => { window.location.reload(); }, 300);
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

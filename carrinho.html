@@ -1,0 +1,70 @@
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<section class="pagina-carrinho">
+  <h2>🛒 Seu Carrinho</h2>
+
+  <div id="itens-carrinho"></div>
+
+  <div id="total-geral"></div>
+
+  <button id="limpar-carrinho">Esvaziar Carrinho</button>
+  <button id="finalizar-btn">Finalizar Compra</button>
+</section>
+
+<link rel="stylesheet" href="style-carrinho.css">
+
+<!-- Botão de voltar -->
+<a href="index.html" class="btn-voltar" title="Voltar para o início">
+  <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none"
+    viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+  </svg>
+</a>
+
+<script>
+  const container = document.getElementById("itens-carrinho");
+  const totalGeral = document.getElementById("total-geral");
+  const btnLimpar = document.getElementById("limpar-carrinho");
+  const btnFinalizar = document.getElementById("finalizar-btn");
+
+  function atualizarCarrinho() {
+    const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+    container.innerHTML = "";
+    let total = 0;
+
+    if (carrinho.length === 0) {
+      totalGeral.textContent = "";
+      return;
+    }
+
+    carrinho.forEach(item => {
+      const subtotal = item.preco * item.quantidade;
+      total += subtotal;
+
+      container.innerHTML += `
+        <div class="item">
+          <strong>${item.nome}</strong><br>
+          Quantidade: ${item.quantidade}<br>
+          Preço unitário: R$${item.preco.toFixed(2).replace('.', ',')}<br>
+          <b>Subtotal: R$${subtotal.toFixed(2).replace('.', ',')}</b>
+          <hr>
+        </div>
+      `;
+    });
+
+    totalGeral.textContent = `Total geral: R$${total.toFixed(2).replace('.', ',')}`;
+  }
+
+  // Limpar carrinho
+  btnLimpar.onclick = () => {
+    localStorage.removeItem("carrinho");
+    atualizarCarrinho();
+  };
+
+  // Finalizar compra
+  btnFinalizar.onclick = () => {
+    window.location.href = "finalizar.html";
+  };
+
+  atualizarCarrinho();
+</script>

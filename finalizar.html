@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finalizar Pedido - Atacado</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style-finalizar.css">
+</head>
+
+<body>
+
+  <section class="finalizar-container">
+
+    <!-- Botão de voltar estilizado -->
+    <a href="index.html" class="btn-voltar" title="Voltar para o início">
+      <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </a>
+
+    <h2>Finalizar Pedido (Atacado)</h2>
+
+    <div class="resumo-pedido">
+      <h3>📦 Resumo do Pedido</h3>
+      <div id="lista-pedido"></div>
+      <p id="total-pedido"></p>
+    </div>
+
+    <h3>📍 Dados da Empresa</h3>
+
+    <form id="form-finalizar">
+
+      <label>Nome da Empresa:</label>
+      <input type="text" id="empresa" required>
+
+      <label>CNPJ:</label>
+      <input type="text" id="cnpj" required>
+
+      <label>WhatsApp:</label>
+      <input type="text" id="whatsapp" required>
+
+      <label>Endereço:</label>
+      <input type="text" id="endereco" required>
+
+      <label>Observações:</label>
+      <textarea id="observacoes" rows="4"></textarea>
+
+      <button type="submit" class="btn-enviar">Enviar Pedido pelo WhatsApp</button>
+    </form>
+
+  </section>
+
+  <!-- JS -->
+  <script src="script-finalizar.js"></script>
+
+</body>
+</html>

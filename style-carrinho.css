@@ -1,0 +1,107 @@
+body {
+  background-color: #0d0d0d;
+  color: #ffa64d;
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  text-align: center;
+}
+
+ .btn-voltar {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background-color: #ffa64d;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(255, 166, 77, 0.4);
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+  
+  .btn-voltar:hover {
+    transform: scale(1.08);
+    background-color: #ffb866;
+    box-shadow: 0 0 18px rgba(255, 166, 77, 0.8);
+  }
+  
+.carrinho {
+  padding: 80px 20px 40px;
+}
+
+#itens-carrinho {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.item {
+  background: #1a1a1a;
+  border-radius: 15px;
+  padding: 20px;
+  width: 250px;
+  box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+}
+
+.item img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.resumo {
+  margin-top: 30px;
+}
+
+.pagamento {
+  background: #1a1a1a;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  margin: 30px auto;
+  box-shadow: 0 5px 15px rgba(255, 165, 0, 0.3);
+}
+
+.pagamento input,
+.pagamento select {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  background-color: #ffa64d;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background-color: #ffb866;
+  transform: scale(1.05);
+}
+
+.oculto {
+  display: none;
+}
+
+.sucesso {
+  color: #8fff8f;
+  margin-top: 20px;
+  font-weight: bold;
+}
